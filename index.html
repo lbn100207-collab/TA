@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meo Mun English - Bé Nói Tiếng Anh Cùng Mèo Mun</title>
+    
+    <!-- Google Fonts: Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF7A00',
+                            'orange-hover': '#E66E00',
+                            yellow: '#FFC700',
+                            cream: '#FAF7F2',
+                            mint: '#E6F9F6',
+                            chocolate: '#3D2314',
+                            'chocolate-light': '#6B432B',
+                            pink: '#FFF0F5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(61, 35, 20, 0.08)',
+                        'soft-lg': '0 20px 40px -10px rgba(255, 122, 0, 0.15)',
+                        'float': '0 15px 35px rgba(0, 0, 0, 0.1)',
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #3D2314;
+            background-color: #FAF7F2;
+        }
+        
+        /* Hiệu ứng mây / sóng mềm mại */
+        .wave-bg {
+            background-image: radial-gradient(#FF7A00 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            opacity: 0.08;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFC700;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF7A00;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-chocolate/5 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-brand-orange flex items-center justify-center text-white text-2xl shadow-soft group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-cat"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-2xl text-brand-chocolate tracking-tight leading-none">Meo Mun</span>
+                    <span class="text-xs font-bold text-brand-orange tracking-widest uppercase">English Kids</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-brand-chocolate-light">
+                <a href="#ky-nang" class="hover:text-brand-orange transition-colors">Kỹ năng</a>
+                <a href="#lo-trinh" class="hover:text-brand-orange transition-colors">Lộ trình</a>
+                <a href="#tinh-nang" class="hover:text-brand-orange transition-colors">Ưu điểm</a>
+                <a href="#hoc-phi" class="hover:text-brand-orange transition-colors">Học phí</a>
+                <a href="#faq" class="hover:text-brand-orange transition-colors">Hỏi đáp</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#dang-ky" class="px-6 py-3 rounded-full bg-brand-orange text-white font-extrabold shadow-soft-lg hover:bg-brand-orange-hover hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles"></i> Học thử miễn phí
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-chocolate p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-chocolate/10 px-4 pt-2 pb-6 space-y-3 font-bold">
+            <a href="#ky-nang" class="block py-2 text-brand-chocolate hover:text-brand-orange">Kỹ năng</a>
+            <a href="#lo-trinh" class="block py-2 text-brand-chocolate hover:text-brand-orange">Lộ trình</a>
+            <a href="#tinh-nang" class="block py-2 text-brand-chocolate hover:text-brand-orange">Ưu điểm</a>
+            <a href="#hoc-phi" class="block py-2 text-brand-chocolate hover:text-brand-orange">Học phí</a>
+            <a href="#faq" class="block py-2 text-brand-chocolate hover:text-brand-orange">Hỏi đáp</a>
+            <a href="#dang-ky" class="block text-center py-3 rounded-full bg-brand-orange text-white font-extrabold shadow-soft mt-4">
+                Học thử miễn phí
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-8 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+        <!-- Floating Decorative Background Shapes -->
+        <div class="absolute inset-0 wave-bg pointer-events-none"></div>
+        <div class="absolute -top-10 -left-10 w-72 h-72 bg-brand-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-96 h-96 bg-brand-mint rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    
+                    <!-- Pill Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-mint text-brand-chocolate font-bold text-sm shadow-sm border border-emerald-100">
+                        <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <i class="fa-solid fa-child-reaching text-brand-orange"></i>
+                        Dành riêng cho bé từ 4 - 11 tuổi
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-chocolate leading-tight">
+                        Bé tự tin nói tiếng Anh tự nhiên cùng <span class="text-brand-orange underline decoration-brand-yellow decoration-wavy decoration-2">Mèo Mun</span>!
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl font-semibold text-brand-chocolate-light/90 max-w-2xl mx-auto lg:mx-0">
+                        Phương pháp tương tác đa giác quan qua trò chơi hoạt hình sinh động. Giúp bé thẩm thấu từ vựng, phát âm chuẩn bản xứ chỉ 15 phút mỗi ngày.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#dang-ky" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-orange text-white text-lg font-black shadow-soft-lg hover:bg-brand-orange-hover hover:-translate-y-1 transition-all text-center flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-gift text-brand-yellow"></i>
+                            Học thử 7 ngày miễn phí
+                        </a>
+                        <a href="#ky-nang" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-brand-chocolate border-2 border-brand-chocolate/10 text-lg font-bold shadow-soft hover:bg-gray-50 transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play text-brand-orange"></i>
+                            Xem bài học mẫu
+                        </a>
+                    </div>
+
+                    <!-- Mini Social Proof Micro-stats -->
+                    <div class="pt-6 border-t border-brand-chocolate/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-bold text-brand-chocolate-light">
+                        <div class="flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                            </div>
+                            <span>18.240+ bé đang học</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="text-brand-chocolate font-extrabold ml-1">4.9/5 (2.5k đánh giá)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Mascot & Floating Widgets -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    
+                    <!-- Main Mascot Frame Placeholder -->
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-4xl bg-gradient-to-b from-brand-yellow to-brand-orange p-4 shadow-float transform hover:rotate-1 transition-transform">
+                        <div class="w-full h-full rounded-3xl bg-white overflow-hidden flex flex-col items-center justify-center relative group">
+                            <!-- SVG Decorative Mascot Placeholder -->
+                            <div class="text-brand-orange text-8xl sm:text-9xl mb-2 animate-bounce">
+                                <i class="fa-solid fa-cat"></i>
+                            </div>
+                            <div class="bg-brand-mint text-brand-chocolate text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider">
+                                Mèo Mun Mascot
+                            </div>
+                            <!-- Background Decor Inside Frame -->
+                            <i class="fa-solid fa-graduation-cap absolute top-6 right-6 text-4xl text-brand-yellow transform rotate-12"></i>
+                            <i class="fa-solid fa-award absolute bottom-6 left-6 text-3xl text-brand-orange transform -rotate-12"></i>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 1: Badges -->
+                    <div class="absolute -top-4 -left-2 sm:left-4 bg-white p-3 sm:p-4 rounded-2xl shadow-float flex items-center gap-3 border border-brand-chocolate/5 animate-pulse">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold">Thành tích hôm nay</p>
+                            <p class="text-sm font-extrabold text-brand-chocolate">+3 Huy hiệu xuất sắc!</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2: Interactive Counter -->
+                    <div class="absolute -bottom-6 -right-2 sm:right-4 bg-white p-3 sm:p-4 rounded-2xl shadow-float flex items-center gap-3 border border-brand-chocolate/5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-mint text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold">Kho bài học</p>
+                            <p class="text-sm font-extrabold text-brand-chocolate">600+ Bài học Tương tác</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION KỸ NĂNG (4 KỸ NĂNG) ==================== -->
+    <section id="ky-nang" class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+                    Rèn luyện toàn diện <span class="text-brand-orange">4 Kỹ Năng</span> chuẩn Châu Âu
+                </h2>
+                <p class="text-lg font-semibold text-brand-chocolate-light/80">
+                    Mỗi bài học được thiết kế ngắn gọn từ 10 - 15 phút, giúp trẻ hào hứng học mỗi ngày mà không cảm thấy áp lực.
+                </p>
+            </div>
+
+            <!-- Skill Tabs Navigation -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <button onclick="switchTab('listening')" id="tab-listening" class="skill-tab active p-4 rounded-2xl font-black text-lg border-2 border-brand-orange bg-brand-orange text-white shadow-soft transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-headphones text-xl"></i> Listening (Nghe)
+                </button>
+                <button onclick="switchTab('speaking')" id="tab-speaking" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-microphone text-xl"></i> Speaking (Nói)
+                </button>
+                <button onclick="switchTab('reading')" id="tab-reading" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-book-bookmark text-xl"></i> Reading (Đọc)
+                </button>
+                <button onclick="switchTab('writing')" id="tab-writing" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-pen-ruler text-xl"></i> Writing (Viết)
+                </button>
+            </div>
+
+            <!-- Skill Dynamic Content Display -->
+            <div class="bg-brand-cream rounded-4xl p-6 sm:p-10 border border-brand-chocolate/5 shadow-soft">
+                <div id="skill-content-listening" class="skill-content grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">01</div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Luyện nghe qua truyện kể hoạt hình & Âm nhạc</h3>
+                        <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                            Bé thẩm thấu ngữ điệu và phát âm chuẩn Anh - Mỹ thông qua các mẩu chuyện hoạt hình dễ thương của Mèo Mun và những bài hát vui nhộn, dễ nhớ.
+                        </p>
+                        <ul class="space-y-2 font-bold text-brand-chocolate">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Giọng đọc bản xứ 100% cực kỳ truyền cảm</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Luyện phản xạ nghe qua trò chơi tương tác</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                        <i class="fa-solid fa-volume-high text-7xl text-brand-orange mb-4 animate-bounce"></i>
+                        <p class="font-bold text-brand-chocolate text-lg">Mèo Mun đang kể chuyện "The Little Cat"</p>
+                        <span class="text-xs font-bold text-gray-400 mt-1">Bấm để nghe thử giai điệu học tập</span>
+                    </div>
+                </div>
+
+                <div id="skill-content-speaking" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">02</div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Công nghệ AI chỉnh sửa phát âm từng âm tiết</h3>
+                        <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                            Trí tuệ nhân tạo đóng vai Mèo Mun trò chuyện trực tiếp với bé, nhận diện giọng nói và chấm điểm phát âm chính xác, giúp bé tự tin giao tiếp.
+                        </p>
+                        <ul class="space-y-2 font-bold text-brand-chocolate">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Phản hồi kết quả tức thì theo thời gian thực</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Khuyến khích bé nói bằng các phần thưởng sao</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                        <i class="fa-solid fa-face-laugh-beam text-7xl text-brand-yellow mb-4"></i>
+                        <p class="font-bold text-brand-chocolate text-lg">"Hello Mèo Mun! How are you?"</p>
+                        <span class="text-xs font-bold text-emerald-600 mt-1 bg-emerald-50 px-3 py-1 rounded-full"><i class="fa-solid fa-check"></i> Phát âm chuẩn 98%</span>
+                    </div>
+                </div>
+
+                <div id="skill-content-reading" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">03</div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Đọc truyện tranh tương tác Phonics</h3>
+                        <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                            Thư viện hơn 300+ đầu sách truyện tranh tương tác, ghép vần Phonics chuẩn quốc tế giúp bé nhận diện mặt chữ và mở rộng từ vựng tự nhiên.
+                        </p>
+                        <ul class="space-y-2 font-bold text-brand-chocolate">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Chạm vào từ để nghe phát âm & hình ảnh</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Phân cấp độ từ dễ đến nâng cao</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                        <i class="fa-solid fa-book-open-reader text-7xl text-blue-400 mb-4"></i>
+                        <p class="font-bold text-brand-chocolate text-lg">Truyện tranh "Mun's Big Adventure"</p>
+                        <span class="text-xs font-bold text-gray-400 mt-1">Cấp độ 1: 50 Từ vựng cơ bản</span>
+                    </div>
+                </div>
+
+                <div id="skill-content-writing" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">04</div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Tập viết nét & ghép câu qua Game tương tác</h3>
+                        <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                            Bé học cách tô chữ, ghép từ thành câu hoàn chỉnh thông qua các màn chơi nối từ, điền từ thiếu vui nhộn, rèn luyện tư duy ngôn ngữ logic.
+                        </p>
+                        <ul class="space-y-2 font-bold text-brand-chocolate">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Đồ nét chữ cái trên màn hình cảm ứng</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Nhớ cấu trúc ngữ pháp không cần học vẹt</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                        <i class="fa-solid fa-wand-magic-sparkles text-7xl text-purple-400 mb-4"></i>
+                        <p class="font-bold text-brand-chocolate text-lg">Trò chơi "Nối từ tạo câu cùng Mèo Mun"</p>
+                        <span class="text-xs font-bold text-purple-600 mt-1 bg-purple-50 px-3 py-1 rounded-full">Rèn luyện tư duy ngữ pháp</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SECTION LỘ TRÌNH (3 CARD THEO TUỔI) ==================== -->
+    <section id="lo-trinh" class="py-16 md:py-24 bg-brand-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-extrabold uppercase tracking-wider text-sm bg-brand-orange/10 px-4 py-1.5 rounded-full">Lộ Trình Chuẩn Quốc Tế</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mt-3 mb-4">
+                    Thiết kế chuẩn hóa theo độ tuổi của bé
+                </h2>
+                <p class="text-lg font-semibold text-brand-chocolate-light/80">
+                    Chương trình học cá nhân hóa giúp bé phát triển đúng tâm lý lứa tuổi, không bị quá sức.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: 4-6 Tuổi -->
+                <div class="bg-white rounded-4xl p-8 border-2 border-transparent hover:border-brand-yellow transition-all shadow-soft hover:shadow-soft-lg flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 rounded-3xl bg-amber-100 text-amber-500 flex items-center justify-center text-3xl font-black mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-paw"></i>
+                        </div>
+                        <span class="text-xs font-black bg-amber-100 text-amber-700 px-3 py-1 rounded-full uppercase">Mầm Non (4 - 6 Tuổi)</span>
+                        <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Kitten Starter</h3>
+                        <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Xây dựng phản xạ tự nhiên & làm quen với bảng chữ cái âm tiết.</p>
+                        
+                        <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-brand-yellow"></i>
+                                <span>200+ Từ vựng chủ đề gần gũi</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-brand-yellow"></i>
+                                <span>Phát âm Phonics nền tảng</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-brand-yellow"></i>
+                                <span>Học qua 100% bài hát & hoạt hình</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#dang-ky" class="w-full py-3 rounded-full bg-brand-cream text-brand-chocolate font-extrabold hover:bg-brand-yellow hover:text-white transition-all text-center">
+                        Chọn lộ trình này
+                    </a>
+                </div>
+
+                <!-- Card 2: 6-8 Tuổi (Nổi bật) -->
+                <div class="bg-white rounded-4xl p-8 border-2 border-brand-orange transition-all shadow-soft-lg flex flex-col justify-between relative transform lg:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-orange text-white text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        Khuyên Dùng Cho Bé
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-3xl bg-brand-orange text-white flex items-center justify-center text-3xl font-black mb-6">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="text-xs font-black bg-orange-100 text-brand-orange px-3 py-1 rounded-full uppercase">Tiểu Học (6 - 8 Tuổi)</span>
+                        <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Explorer Mun</h3>
+                        <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Phát triển câu giao tiếp hoàn chỉnh & đọc hiểu câu chuyện ngắn.</p>
+                        
+                        <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                                <span>500+ Từ vựng & 50 mẫu câu giao tiếp</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                                <span>Giao tiếp phản xạ cùng AI Mèo Mun</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                                <span>Tương đương chuẩn Cambridge Starters</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#dang-ky" class="w-full py-3.5 rounded-full bg-brand-orange text-white font-extrabold hover:bg-brand-orange-hover shadow-soft transition-all text-center">
+                        Đăng ký lộ trình Hot
+                    </a>
+                </div>
+
+                <!-- Card 3: 8-11 Tuổi -->
+                <div class="bg-white rounded-4xl p-8 border-2 border-transparent hover:border-brand-mint transition-all shadow-soft hover:shadow-soft-lg flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-black mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full uppercase">Tiểu Học Nâng Cao (8 - 11 Tuổi)</span>
+                        <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Champion Mun</h3>
+                        <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Thành thạo 4 kỹ năng, tự tin đạt điểm cao trên trường & thi chỉ số.</p>
+                        
+                        <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-emerald-500"></i>
+                                <span>1000+ Từ vựng & Ngữ pháp nâng cao</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-emerald-500"></i>
+                                <span>Đọc thuyết trình chủ đề thực tế</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-star text-emerald-500"></i>
+                                <span>Tương đương chuẩn Cambridge Movers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#dang-ky" class="w-full py-3 rounded-full bg-brand-cream text-brand-chocolate font-extrabold hover:bg-emerald-400 hover:text-white transition-all text-center">
+                        Chọn lộ trình này
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION TÍNH NĂNG / ƯU ĐIỂM (4 THẺ TRẮNG) ==================== -->
+    <section id="tinh-nang" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+                    Vì sao 95% trẻ em <span class="text-brand-orange">chủ động học</span> mỗi ngày?
+                </h2>
+                <p class="text-lg font-semibold text-brand-chocolate-light/80">
+                    Bí quyết giúp bé giải trí lành mạnh, vừa chơi vừa học không cần ba mẹ nhắc nhở.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Feature 1 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-chocolate mb-3">Học như đang chơi</h3>
+                    <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                        Hệ thống bài học thiết kế dạng Gamification (Game hóa) giúp bé hấp thu kiến thức tự nhiên không gượng ép.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-yellow text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-chocolate mb-3">Huy hiệu mỗi ngày</h3>
+                    <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                        Cơ chế thưởng quà, đổi vật phẩm cho Mèo Mun sau mỗi bài học giúp duy trì động lực học tập liên tục.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                        <i class="fa-solid fa-shield-cat"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-chocolate mb-3">100% Không quảng cáo</h3>
+                    <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                        Môi trường học tập an toàn tuyệt đối. Không có nội dung độc hại hay quảng cáo làm gián đoạn bé.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-brand-chocolate mb-3">Ba mẹ dễ theo dõi</h3>
+                    <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                        Báo cáo kết quả học tập chi tiết gửi trực tiếp qua Zalo/Ứng dụng hàng tuần giúp phụ huynh nắm rõ tiến độ.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION ĐÁNH GIÁ PHỤ HUYNH ==================== -->
+    <section class="py-16 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-orange font-extrabold uppercase tracking-wider text-sm">Góc Phụ Huynh</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mt-2">Hơn 18.000+ Phụ huynh đã tin tưởng</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                        "Bé Tít nhà mình 5 tuổi rất thích Mèo Mun. Trước đây bảo học tiếng Anh là né, giờ cứ tối là đòi mở máy lên phát âm cùng Mèo Mun để nhận huy hiệu!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Chị Mai Phương">
+                        <div>
+                            <h4 class="font-black text-brand-chocolate text-sm">Mẹ Mai Phương</h4>
+                            <span class="text-xs text-gray-400">Hà Nội - Bé 5 tuổi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                        "Tính năng chỉnh sửa phát âm AI rất chuẩn. Bé nói từ nào sai là Mèo Mun nhắc sửa ngay. Điểm tiếng Anh trên lớp của con tăng rõ rệt."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80" alt="Anh Hoàng Nam">
+                        <div>
+                            <h4 class="font-black text-brand-chocolate text-sm">Bố Hoàng Nam</h4>
+                            <span class="text-xs text-gray-400">TP.HCM - Bé 8 tuổi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                        "Học phí hợp lý hơn nhiều so with trung tâm mà con lại học được mỗi ngày. Ứng dụng mượt, hình ảnh vô cùng dễ thương!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80" alt="Chị Thu Trang">
+                        <div>
+                            <h4 class="font-black text-brand-chocolate text-sm">Mẹ Thu Trang</h4>
+                            <span class="text-xs text-gray-400">Đà Nẵng - Bé 7 tuổi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION BẢNG HỌC PHÍ ==================== -->
+    <section id="hoc-phi" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+                    Gói học phù hợp cho mọi gia đình
+                </h2>
+                <p class="text-lg font-semibold text-brand-chocolate-light/80">
+                    Đăng ký hôm nay để nhận thêm quà tặng bộ thẻ từ vựng Mèo Mun độc quyền.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Gói 1: Học thử -->
+                <div class="bg-brand-cream rounded-4xl p-8 border border-brand-chocolate/10 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-black text-brand-chocolate mb-2">Gói Trải Nghiệm</h3>
+                        <p class="text-sm font-semibold text-brand-chocolate-light/70 mb-6">Dành cho bé trải nghiệm phương pháp</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-black text-brand-chocolate">0đ</span>
+                            <span class="text-sm font-bold text-gray-500"> / 7 ngày</span>
+                        </div>
+                        <ul class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mở khóa 20 bài học đầu tiên</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Kiểm tra phát âm AI cơ bản</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Báo cáo học tập sau 7 ngày</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="w-full py-3 rounded-full bg-white text-brand-chocolate font-extrabold border-2 border-brand-chocolate/10 text-center hover:bg-gray-50 transition-all">
+                        Học thử 0đ
+                    </a>
+                </div>
+
+                <!-- Gói 2: Cả năm (Nổi bật) -->
+                <div class="bg-gradient-to-b from-brand-orange to-amber-600 rounded-4xl p-8 text-white flex flex-col justify-between relative shadow-soft-lg transform md:-translate-y-2">
+                    <div class="absolute -top-4 right-8 bg-brand-yellow text-brand-chocolate text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                        Tiết kiệm 60%
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-2">Gói Cả Năm (12 Tháng)</h3>
+                        <p class="text-sm opacity-90 mb-6">Gói phổ biến nhất được 85% phụ huynh chọn</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-black">1.590.000đ</span>
+                            <span class="text-sm opacity-80 line-through ml-2">3.990.000đ</span>
+                            <p class="text-xs opacity-90 mt-1">Chỉ khoảng ~4.300đ / ngày</p>
+                        </div>
+                        <ul class="space-y-3 font-bold text-sm mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Trọn bộ 600+ bài học & cập nhật mới</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Tính năng chỉnh âm AI không giới hạn</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Tặng bộ Flashcard Mèo Mun (Trị giá 250k)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Dùng được trên 2 thiết bị cùng lúc</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="w-full py-4 rounded-full bg-brand-yellow text-brand-chocolate font-black shadow-lg text-center hover:bg-yellow-300 transition-all">
+                        Đăng ký ngay
+                    </a>
+                </div>
+
+                <!-- Gói 3: Theo tháng -->
+                <div class="bg-brand-cream rounded-4xl p-8 border border-brand-chocolate/10 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-black text-brand-chocolate mb-2">Gói Theo Tháng</h3>
+                        <p class="text-sm font-semibold text-brand-chocolate-light/70 mb-6">Linh hoạt thanh toán hàng tháng</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-black text-brand-chocolate">199.000đ</span>
+                            <span class="text-sm font-bold text-gray-500"> / tháng</span>
+                        </div>
+                        <ul class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Truy cập toàn bộ kho bài học</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tương tác AI Mèo Mun</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Hủy gia hạn bất kỳ lúc nào</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="w-full py-3 rounded-full bg-white text-brand-chocolate font-extrabold border-2 border-brand-chocolate/10 text-center hover:bg-gray-50 transition-all">
+                        Đăng ký tháng
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION FAQ & BOTTOM CTA ==================== -->
+    <section id="faq" class="py-16 md:py-24 bg-brand-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">Câu hỏi thường gặp</h2>
+                <p class="font-semibold text-brand-chocolate-light/80">Giải đáp thắc mắc phổ biến của phụ huynh</p>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="space-y-4 mb-16">
+                <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                        <span>Bé chưa biết gì về tiếng Anh có học được không?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                        Hoàn toàn được ạ! Lộ trình Kitten Starter dành riêng cho các bé bắt đầu từ con số 0. Chương trình học qua hình ảnh, âm thanh giúp bé hấp thu tự nhiên như tiếng mẹ đẻ.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                        <span>Ứng dụng chạy trên những thiết bị nào?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                        Meo Mun English hoạt động mượt mà trên điện thoại (iOS, Android), máy tính bảng (iPad) và cả máy tính bàn/laptop.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                        <span>Ba mẹ không giỏi tiếng Anh có hỗ trợ bé học được không?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                        Ba mẹ hoàn toàn yên tâm vì ứng dụng thiết kế hướng dẫn bằng tiếng Việt trực quan, chú Mèo Mun AI sẽ trực tiếp hướng dẫn và sửa lỗi cho bé.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom CTA Banner Container -->
+            <div id="dang-ky" class="bg-gradient-to-r from-brand-orange to-amber-500 rounded-5xl p-8 sm:p-12 text-white shadow-soft-lg text-center relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-black">Bắt đầu hành trình tiếng Anh cùng Mèo Mun ngay hôm nay!</h2>
+                    <p class="font-semibold opacity-90">Nhập số điện thoại để nhận tài khoản học thử 7 ngày miễn phí trọn bộ tính năng.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Cảm ơn ba mẹ! Chuyên viên Meo Mun English sẽ liên hệ trong 5 phút.');" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                        <input type="tel" required placeholder="Nhập số điện thoại của ba mẹ..." class="px-6 py-4 rounded-full text-brand-chocolate font-bold focus:outline-none w-full text-center sm:text-left">
+                        <button type="submit" class="px-8 py-4 rounded-full bg-brand-yellow text-brand-chocolate font-black hover:bg-yellow-300 transition-all whitespace-nowrap shadow-md">
+                            Đăng ký ngay
+                        </button>
+                    </form>
+                    <p class="text-xs opacity-75 font-semibold">Cam kết không phát sinh chi phí • Bảo mật thông tin 100%</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brand-chocolate text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-cat"></i>
+                        </div>
+                        <span class="font-extrabold text-xl">Meo Mun English</span>
+                    </div>
+                    <p class="text-sm text-gray-300 font-semibold leading-relaxed">
+                        Nền tảng học tiếng Anh công nghệ dành riêng cho trẻ em Việt Nam. Nâng tầm ngôn ngữ tương lai.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-black text-brand-yellow mb-4">Về Meo Mun</h4>
+                    <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                        <li><a href="#" class="hover:text-white">Giới thiệu</a></li>
+                        <li><a href="#" class="hover:text-white">Phương pháp học</a></li>
+                        <li><a href="#" class="hover:text-white">Đội ngũ chuyên gia</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-black text-brand-yellow mb-4">Chương Trình</h4>
+                    <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                        <li><a href="#" class="hover:text-white">Tiếng Anh Mầm Non</a></li>
+                        <li><a href="#" class="hover:text-white">Tiếng Anh Tiểu Học</a></li>
+                        <li><a href="#" class="hover:text-white">Luyện thi Cambridge</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-black text-brand-yellow mb-4">Liên Hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                        <li><i class="fa-solid fa-phone text-brand-orange mr-2"></i> Hotline: 1900 xxxx</li>
+                        <li><i class="fa-solid fa-envelope text-brand-orange mr-2"></i> hotro@meomunenglish.edu.vn</li>
+                        <li><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center text-xs text-gray-400 font-semibold">
+                © 2026 Meo Mun English. All rights reserved. Designed for Kids EdTech.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING CHATBOT WIDGET ==================== -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="alert('Mèo Mun xin chào! Hãy để lại SĐT ở khung đăng ký để Mèo Mun hỗ trợ nhé!')" class="w-14 h-14 rounded-full bg-brand-orange text-white text-2xl shadow-float flex items-center justify-center hover:scale-110 active:scale-95 transition-all relative group">
+            <i class="fa-solid fa-comments"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-white"></span>
+            <span class="absolute right-16 bg-white text-brand-chocolate font-extrabold text-xs px-3 py-1.5 rounded-xl shadow-soft whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                Hỗ trợ tư vấn 24/7
+            </span>
+        </button>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Skill Tab Switcher
+        function switchTab(skillName) {
+            // Hide all skill contents
+            const contents = document.querySelectorAll('.skill-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Reset all tab button styles
+            const tabs = document.querySelectorAll('.skill-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brand-orange', 'text-white', 'border-brand-orange');
+                tab.classList.add('bg-brand-cream', 'text-brand-chocolate', 'border-brand-chocolate/10');
+            });
+
+            // Show selected skill content
+            const activeContent = document.getElementById(`skill-content-${skillName}`);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+            }
+
+            // Highlight selected tab button
+            const activeTab = document.getElementById(`tab-${skillName}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-brand-cream', 'text-brand-chocolate', 'border-brand-chocolate/10');
+                activeTab.classList.add('bg-brand-orange', 'text-white', 'border-brand-orange');
+            }
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
